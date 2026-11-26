@@ -1,0 +1,11 @@
+services:
+  volcano-brief:
+    build: .
+    image: volcano-brief:latest
+    container_name: volcano-brief
+    ports:
+      - "127.0.0.1:${VOLCANO_BRIEF_PORT:-8091}:8080"   # local machine only; override with VOLCANO_BRIEF_PORT
+    read_only: true
+    tmpfs:
+      - /tmp
+    restart: unless-stopped
